@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio · 个人技术展示</title>
+    <style>
+        /* ===== Reset & Variables ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #f5f5f7;
+            --surface: rgba(255,255,255,0.72);
+            --surface-solid: #ffffff;
+            --text: #1d1d1f;
+            --text-secondary: #86868b;
+            --text-tertiary: #aeaeb2;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --border: rgba(0,0,0,0.08);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.08);
+            --radius-sm: 12px;
+            --radius: 20px;
+            --radius-lg: 28px;
+            --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+            --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #000000;
+                --surface: rgba(255,255,255,0.06);
+                --surface-solid: #1c1c1e;
+                --text: #f5f5f7;
+                --text-secondary: #98989d;
+                --text-tertiary: #6e6e73;
+                --border: rgba(255,255,255,0.08);
+                --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+                --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+                --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+            }
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ===== Navigation ===== */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: var(--surface);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .nav.hidden { transform: translateY(-100%); }
+        .nav-inner {
+            max-width: 1024px; margin: 0 auto; padding: 0 24px;
+            height: 52px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a {
+            font-size: 13px; font-weight: 500; color: var(--text-secondary);
+            text-decoration: none; transition: color 0.2s; letter-spacing: -0.01em;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 120px 24px 80px; text-align: center;
+        }
+        .hero-badge {
+            display: inline-block; padding: 6px 16px; border-radius: 100px;
+            background: var(--surface); border: 1px solid var(--border);
+            font-size: 13px; font-weight: 500; color: var(--text-secondary);
+            margin-bottom: 28px; backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 80px); font-weight: 700;
+            letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-sub {
+            font-size: clamp(17px, 2.5vw, 21px); color: var(--text-secondary);
+            max-width: 520px; margin: 0 auto 48px; font-weight: 400;
+        }
+        .hero-contact {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px;
+            border-radius: 100px; background: var(--accent); color: #fff;
+            font-size: 15px; font-weight: 500; text-decoration: none;
+            transition: all 0.2s; letter-spacing: -0.01em;
+        }
+        .hero-contact:hover { background: var(--accent-hover); transform: scale(1.02); }
+
+        .scroll-hint {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            animation: float 2s ease-in-out infinite;
+        }
+        .scroll-hint span { font-size: 11px; color: var(--text-tertiary); letter-spacing: 0.04em; }
+        .scroll-arrow { width: 24px; height: 24px; opacity: 0.3; }
+        @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-8px); } }
+
+        /* ===== Section ===== */
+        .section { padding: 80px 24px; }
+        .section-inner { max-width: 1024px; margin: 0 auto; }
+        .section-label {
+            font-size: 12px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.06em; color: var(--text-tertiary); margin-bottom: 12px;
+        }
+        .section h2 {
+            font-size: clamp(32px, 5vw, 48px); font-weight: 700;
+            letter-spacing: -0.03em; margin-bottom: 48px;
+        }
+
+        /* ===== Skill Card Grid ===== */
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .skill-card {
+            background: var(--surface-solid); border-radius: var(--radius);
+            padding: 32px 28px 28px; border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm); transition: var(--transition);
+            cursor: default; position: relative; overflow: hidden;
+        }
+        .skill-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit;
+            background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(0,113,227,0.06), transparent 60%);
+            opacity: 0; transition: opacity 0.4s; pointer-events: none;
+        }
+        .skill-card:hover::after { opacity: 1; }
+        .skill-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(0,113,227,0.2);
+        }
+        .skill-icon {
+            width: 48px; height: 48px; border-radius: 14px; display: flex;
+            align-items: center; justify-content: center; font-size: 24px;
+            margin-bottom: 20px; background: var(--bg);
+        }
+        .skill-card h3 { font-size: 19px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.02em; }
+        .skill-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+        .skill-tag {
+            font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 6px;
+            background: var(--bg); color: var(--text-secondary);
+        }
+
+        /* ===== Timeline ===== */
+        .timeline { position: relative; padding-left: 24px; }
+        .timeline::before {
+            content: ''; position: absolute; left: 0; top: 4px; bottom: 4px;
+            width: 1px; background: var(--border);
+        }
+        .timeline-item { position: relative; margin-bottom: 36px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-dot {
+            position: absolute; left: -28px; top: 6px; width: 9px; height: 9px;
+            border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg);
+        }
+        .timeline-item h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .timeline-item .meta { font-size: 13px; color: var(--text-tertiary); margin-bottom: 6px; }
+        .timeline-item p { font-size: 14px; color: var(--text-secondary); }
+
+        /* ===== Project Showcase ===== */
+        .project-card {
+            background: var(--surface-solid); border-radius: var(--radius-lg);
+            overflow: hidden; border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm); transition: var(--transition);
+            display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 24px;
+        }
+        .project-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+        .project-video {
+            background: var(--bg); display: flex; align-items: center; justify-content: center;
+            min-height: 260px; font-size: 48px; color: var(--text-tertiary);
+            position: relative; overflow: hidden;
+        }
+        .project-video video, .project-video img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .project-play {
+            position: absolute; width: 56px; height: 56px; border-radius: 50%;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 18px; cursor: pointer; transition: 0.2s;
+            border: none;
+        }
+        .project-play:hover { transform: scale(1.1); background: var(--accent); }
+        .project-info {
+            padding: 36px 32px; display: flex; flex-direction: column; justify-content: center;
+        }
+        .project-info h3 { font-size: 21px; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.02em; }
+        .project-info p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
+        .project-info .skill-tags { margin-top: 0; }
+
+        @media (max-width: 768px) {
+            .project-card { grid-template-columns: 1fr; }
+            .project-video { min-height: 200px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+
+        /* ===== Stats ===== */
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+        .stat-item { text-align: center; }
+        .stat-value {
+            font-size: clamp(32px, 5vw, 48px); font-weight: 700;
+            letter-spacing: -0.03em; color: var(--accent);
+        }
+        .stat-label { font-size: 13px; color: var(--text-tertiary); margin-top: 4px; }
+
+        @media (max-width: 600px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            padding: 48px 24px; text-align: center; border-top: 1px solid var(--border);
+            color: var(--text-tertiary); font-size: 13px;
+        }
+
+        /* ===== Animations ===== */
+        .fade-in {
+            opacity: 0; transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== Modal ===== */
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: auto; }
+        .modal {
+            background: var(--surface-solid); border-radius: var(--radius-lg);
+            padding: 40px; max-width: 600px; width: 90vw; max-height: 80vh; overflow-y: auto;
+            box-shadow: var(--shadow-lg); position: relative;
+            transform: scale(0.95); transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .modal-overlay.open .modal { transform: scale(1); }
+        .modal-close {
+            position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+            border-radius: 50%; border: none; background: var(--bg); cursor: pointer;
+            font-size: 16px; display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary); transition: 0.2s;
+        }
+        .modal-close:hover { background: var(--border); color: var(--text); }
+        .modal h3 { font-size: 24px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.02em; }
+        .modal p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+        .modal .skill-tags { margin-top: 20px; }
+
+        /* ===== Selection ===== */
+        ::selection { background: rgba(0,113,227,0.2); }
+
+        /* ===== Chat Widget ===== */
+        .chat-toggle {
+            position: fixed; bottom: 28px; right: 28px; z-index: 150;
+            width: 56px; height: 56px; border-radius: 50%;
+            background: var(--surface-solid); border: 1px solid var(--border);
+            box-shadow: var(--shadow-md); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+            font-size: 24px; color: var(--text);
+        }
+        .chat-toggle:hover { transform: scale(1.06); box-shadow: var(--shadow-lg); }
+        .chat-toggle.has-unread::after {
+            content: ''; position: absolute; top: 4px; right: 4px;
+            width: 10px; height: 10px; border-radius: 50%;
+            background: #34c759; border: 2px solid var(--surface-solid);
+        }
+        .chat-toggle.panel-open { opacity: 0; pointer-events: none; transform: scale(0.75); }
+        .chat-toggle svg { width: 26px; height: 26px; pointer-events: none; }
+
+        .chat-panel {
+            position: fixed; bottom: 100px; right: 28px; z-index: 151;
+            width: 380px; height: 540px; max-height: calc(100vh - 140px);
+            background: var(--surface-solid); border-radius: var(--radius-lg);
+            border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+            display: flex; flex-direction: column; overflow: hidden;
+            transform: translateY(16px); opacity: 0; pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1),
+                        opacity 0.25s ease;
+        }
+        .chat-panel.open {
+            transform: translateY(0); opacity: 1; pointer-events: auto;
+        }
+
+        .chat-header {
+            flex-shrink: 0; display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; border-bottom: 1px solid var(--border);
+            background: var(--surface); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .chat-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: var(--accent); display: flex; align-items: center;
+            justify-content: center; font-size: 17px; color: #fff; flex-shrink: 0;
+        }
+        .chat-header-info { flex: 1; min-width: 0; }
+        .chat-header-name { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+        .chat-header-status {
+            font-size: 11px; color: #34c759; display: flex; align-items: center; gap: 4px;
+        }
+        .chat-header-status::before {
+            content: ''; width: 5px; height: 5px; border-radius: 50%;
+            background: #34c759; flex-shrink: 0;
+        }
+        .chat-close {
+            width: 28px; height: 28px; border-radius: 50%; border: none;
+            background: var(--bg); cursor: pointer; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary); transition: 0.2s; flex-shrink: 0;
+        }
+        .chat-close:hover { background: var(--border); color: var(--text); }
+
+        .chat-body {
+            flex: 1; overflow-y: auto; padding: 14px 16px;
+            display: flex; flex-direction: column; gap: 10px;
+            scroll-behavior: smooth; overscroll-behavior: contain;
+        }
+        .chat-body::-webkit-scrollbar { width: 4px; }
+        .chat-body::-webkit-scrollbar-track { background: transparent; }
+        .chat-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+        .chat-message {
+            display: flex; flex-direction: column; max-width: 84%;
+            animation: msg-in 0.3s ease;
+        }
+        @keyframes msg-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .chat-message.bot { align-self: flex-start; }
+        .chat-message.user { align-self: flex-end; }
+
+        .chat-bubble {
+            padding: 10px 14px; border-radius: 17px;
+            font-size: 14px; line-height: 1.5; word-break: break-word;
+        }
+        .chat-message.bot .chat-bubble {
+            background: var(--bg); color: var(--text); border-bottom-left-radius: 5px;
+        }
+        .chat-message.user .chat-bubble {
+            background: var(--accent); color: #fff; border-bottom-right-radius: 5px;
+        }
+        .chat-time {
+            font-size: 10px; color: var(--text-tertiary); margin-top: 3px; padding: 0 4px;
+        }
+        .chat-message.user .chat-time { text-align: right; }
+
+        .chat-typing {
+            display: flex; align-items: center; gap: 12px; padding: 2px 0;
+        }
+        .chat-typing .chat-bubble {
+            display: flex; gap: 4px; padding: 12px 16px;
+            background: var(--bg); border-bottom-left-radius: 5px;
+        }
+        .typing-dot {
+            width: 5px; height: 5px; border-radius: 50%;
+            background: var(--text-tertiary);
+            animation: dot-bounce 1.4s ease-in-out infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes dot-bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+
+        .chat-suggestions {
+            display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 6px;
+        }
+        .chat-suggestion {
+            padding: 7px 13px; border-radius: 100px;
+            background: var(--bg); border: 1px solid var(--border);
+            font-size: 12px; color: var(--text-secondary); cursor: pointer;
+            transition: all 0.2s; white-space: nowrap; font-family: var(--font);
+        }
+        .chat-suggestion:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .chat-footer {
+            flex-shrink: 0; padding: 10px 14px; border-top: 1px solid var(--border);
+            display: flex; align-items: flex-end; gap: 8px;
+        }
+        .chat-input {
+            flex: 1; resize: none; border: 1px solid var(--border);
+            border-radius: 18px; padding: 9px 14px; font-size: 14px;
+            font-family: var(--font); background: var(--bg); color: var(--text);
+            outline: none; line-height: 1.4; max-height: 100px;
+            transition: border-color 0.2s;
+        }
+        .chat-input:focus { border-color: var(--accent); }
+        .chat-input::placeholder { color: var(--text-tertiary); }
+
+        .chat-send {
+            width: 36px; height: 36px; border-radius: 50%; border: none;
+            background: var(--bg); cursor: pointer; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; color: var(--text-tertiary);
+        }
+        .chat-send.active { background: var(--accent); color: #fff; }
+        .chat-send svg { width: 17px; height: 17px; pointer-events: none; }
+
+        @media (max-width: 640px) {
+            .chat-panel {
+                position: fixed; inset: 0; width: 100%; height: 100%;
+                height: 100dvh; max-height: none; border-radius: 0;
+                bottom: 0; right: 0;
+            }
+            .chat-toggle { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+            .chat-message { max-width: 88%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <div class="nav-logo">Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#projects">项目</a></li>
+            <li><a href="#about">关于</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div>
+        <div class="hero-badge">🟢 寻找机会中</div>
+        <h1>创意 × 技术的<br>交汇点</h1>
+        <p class="hero-sub">
+            AI 工作流搭建 · 视频动效剪辑 · Python 开发 · 独立游戏制作
+        </p>
+        <a href="#skills" class="hero-contact">探索我的技能</a>
+    </div>
+    <div class="scroll-hint">
+        <span>向下滚动</span>
+        <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+        </svg>
+    </div>
+</section>
+
+<!-- Skills -->
+<section class="section" id="skills">
+    <div class="section-inner">
+        <div class="section-label">技能矩阵</div>
+        <h2>我能做什么</h2>
+        <div class="skills-grid">
+
+            <!-- Coze / Dify -->
+            <div class="skill-card fade-in" data-delay="0">
+                <div class="skill-icon">🔗</div>
+                <h3>AI 工作流搭建</h3>
+                <p>熟练使用 Coze、Dify 等平台搭建智能 Bot 与自动化工作流，涵盖多轮对话、知识库 RAG、插件编排、API 对接，能将复杂业务逻辑转化为可用的 AI 助手。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Coze</span>
+                    <span class="skill-tag">Dify</span>
+                    <span class="skill-tag">RAG</span>
+                    <span class="skill-tag">插件编排</span>
+                    <span class="skill-tag">API 集成</span>
+                </div>
+            </div>
+
+            <!-- AE -->
+            <div class="skill-card fade-in" data-delay="100">
+                <div class="skill-icon">🎬</div>
+                <h3>视频动效剪辑</h3>
+                <p>精通 Adobe After Effects，可完成 MG 动画、视觉特效合成、动态排版、转场设计等后期制作，具备完整的视频后期制作能力。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">After Effects</span>
+                    <span class="skill-tag">MG 动画</span>
+                    <span class="skill-tag">视觉特效</span>
+                    <span class="skill-tag">动态排版</span>
+                </div>
+            </div>
+
+            <!-- Python -->
+            <div class="skill-card fade-in" data-delay="200">
+                <div class="skill-icon">🐍</div>
+                <h3>Python 开发</h3>
+                <p>熟练掌握 Python，可用于数据处理与分析、自动化脚本编写、Web 后端开发，以及 AI/机器学习相关的工具链调用与集成。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">数据分析</span>
+                    <span class="skill-tag">自动化</span>
+                    <span class="skill-tag">Flask</span>
+                    <span class="skill-tag">API</span>
+                </div>
+            </div>
+
+            <!-- RPG Maker MV -->
+            <div class="skill-card fade-in" data-delay="300">
+                <div class="skill-icon">🎮</div>
+                <h3>独立游戏制作</h3>
+                <p>精通 RPG Maker MV，可独立完成 Galgame / JRPG 从策划、剧情脚本、事件系统到打包发布的全流程开发，具备完整的游戏制作能力。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">RPG Maker MV</span>
+                    <span class="skill-tag">Galgame</span>
+                    <span class="skill-tag">事件系统</span>
+                    <span class="skill-tag">插件开发</span>
+                </div>
+            </div>
+
+            <!-- Codex & Claude Code -->
+            <div class="skill-card fade-in" data-delay="400">
+                <div class="skill-icon">🤖</div>
+                <h3>AI 辅助开发</h3>
+                <p>熟练使用 OpenAI Codex 和 Claude Code 进行小型工具/文件的快速开发，善于利用 AI 提升编码效率，覆盖前端页面、脚本工具、自动化任务等场景。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Codex</span>
+                    <span class="skill-tag">Claude Code</span>
+                    <span class="skill-tag">快速原型</span>
+                    <span class="skill-tag">工具开发</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row">
+            <div class="stat-item fade-in" data-delay="500">
+                <div class="stat-value">5+</div>
+                <div class="stat-label">核心技能领域</div>
+            </div>
+            <div class="stat-item fade-in" data-delay="550">
+                <div class="stat-value">3+</div>
+                <div class="stat-label">AI 平台熟练</div>
+            </div>
+            <div class="stat-item fade-in" data-delay="600">
+                <div class="stat-value">全流程</div>
+                <div class="stat-label">独立开发能力</div>
+            </div>
+            <div class="stat-item fade-in" data-delay="650">
+                <div class="stat-value">∞</div>
+                <div class="stat-label">学习热情</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section class="section" id="projects" style="padding-top: 20px;">
+    <div class="section-inner">
+        <div class="section-label">精选项目</div>
+        <h2>我做过什么</h2>
+
+        <!-- Project 1: AI 工作流 -->
+        <div class="project-card fade-in" data-delay="0">
+            <div class="project-video" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+                <div style="font-size:56px;">🧠</div>
+                <div style="font-size:13px;color:var(--text-tertiary);">AI 工作流架构示意</div>
+            </div>
+            <div class="project-info">
+                <h3>智能客服 Bot 工作流</h3>
+                <p>基于 Coze/Dify 搭建的多轮对话客服系统，集成知识库 RAG 检索、意图识别分流、人工转接逻辑，支持多渠道部署，日均处理咨询 500+ 条。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Coze / Dify</span>
+                    <span class="skill-tag">RAG</span>
+                    <span class="skill-tag">多轮对话</span>
+                    <span class="skill-tag">API Gateway</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 2: AE -->
+        <div class="project-card fade-in" data-delay="100">
+            <div class="project-video" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+                <div style="font-size:56px;">✨</div>
+                <div style="font-size:13px;color:var(--text-tertiary);">MG 动画 / 视觉特效</div>
+            </div>
+            <div class="project-info">
+                <h3>品牌宣传片动效制作</h3>
+                <p>使用 After Effects 完成产品宣传片的后期动效合成，包含 MG 图形动画、文字动态排版、粒子特效与节奏剪辑，输出适配多平台的视频物料。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">After Effects</span>
+                    <span class="skill-tag">MG 动画</span>
+                    <span class="skill-tag">转场设计</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 3: RPG Maker -->
+        <div class="project-card fade-in" data-delay="200">
+            <div class="project-video" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+                <div style="font-size:56px;">📖</div>
+                <div style="font-size:13px;color:var(--text-tertiary);">RPG Maker MV 制作</div>
+            </div>
+            <div class="project-info">
+                <h3>原创 Galgame 作品</h3>
+                <p>独立使用 RPG Maker MV 完成一款视觉小说类 Galgame，包含分支剧情系统、角色立绘切换、好感度数值、CG 画廊与存档系统，完整打包发布。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">RPG Maker MV</span>
+                    <span class="skill-tag">Galgame</span>
+                    <span class="skill-tag">剧情脚本</span>
+                    <span class="skill-tag">插件扩展</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 4: Python + AI -->
+        <div class="project-card fade-in" data-delay="300">
+            <div class="project-video" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+                <div style="font-size:56px;">⚡</div>
+                <div style="font-size:13px;color:var(--text-tertiary);">Python + AI 工具链</div>
+            </div>
+            <div class="project-info">
+                <h3>AI 驱动的自动化工具集</h3>
+                <p>使用 Python + Claude Code/Codex 开发的一系列小型效率工具，包括批量文件处理器、数据报表自动生成、Markdown 转网页等日常实用工具。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Claude Code</span>
+                    <span class="skill-tag">Codex</span>
+                    <span class="skill-tag">自动化</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about" style="padding-top: 20px;">
+    <div class="section-inner">
+        <div class="section-label">关于我</div>
+        <h2>我的技术旅程</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in" data-delay="0">
+                <div class="timeline-dot"></div>
+                <h4>AI 工作流搭建</h4>
+                <div class="meta">Coze · Dify · RAG · 插件编排</div>
+                <p>从零搭建多个生产级 AI Bot，覆盖客服、知识问答、数据查询等场景，善于将模糊需求转化为可靠的工作流设计。</p>
+            </div>
+            <div class="timeline-item fade-in" data-delay="100">
+                <div class="timeline-dot"></div>
+                <h4>视频后期与动效</h4>
+                <div class="meta">After Effects · MG 动画 · 视觉特效</div>
+                <p>具备完整的视频后期制作能力，能够独立完成从素材处理到成品输出的全流程。</p>
+            </div>
+            <div class="timeline-item fade-in" data-delay="200">
+                <div class="timeline-dot"></div>
+                <h4>Python 开发</h4>
+                <div class="meta">数据处理 · 自动化 · Web 后端</div>
+                <p>熟练运用 Python 解决实际问题，从数据分析到自动化脚本，再到 API 服务搭建。</p>
+            </div>
+            <div class="timeline-item fade-in" data-delay="300">
+                <div class="timeline-dot"></div>
+                <h4>独立游戏制作</h4>
+                <div class="meta">RPG Maker MV · Galgame · 插件扩展</div>
+                <p>热爱游戏创作，能够使用 RPG Maker MV 独立完成从剧本到发行的完整游戏制作流程。</p>
+            </div>
+            <div class="timeline-item fade-in" data-delay="400">
+                <div class="timeline-dot"></div>
+                <h4>AI 辅助开发</h4>
+                <div class="meta">Codex · Claude Code · 快速原型</div>
+                <p>积极拥抱 AI 编程工具，善于利用 Codex 和 Claude Code 快速实现想法，提升开发效率。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>Designed with simplicity · Built for clarity</p>
+    <p style="margin-top:4px;">© 2026 Portfolio · 期待与您交流</p>
+</footer>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="modal">
+    <div class="modal">
+        <button class="modal-close" id="modalClose">✕</button>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="skill-tags" id="modalTags"></div>
+    </div>
+</div>
+
+<!-- Chat Widget -->
+<div class="chat-toggle has-unread" id="chatToggle" aria-label="打开对话">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+</div>
+
+<div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-header-info">
+            <div class="chat-header-name">AI 助手</div>
+            <div class="chat-header-status">在线 · 基于知识库</div>
+        </div>
+        <button class="chat-close" id="chatClose" aria-label="关闭对话">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+        <div class="chat-message bot">
+            <div class="chat-bubble">你好！👋 我是站长的 AI 助手，关于他的技能、项目和经验，随时问我。</div>
+            <div class="chat-time">刚刚</div>
+        </div>
+        <div class="chat-suggestions" id="chatSuggestions">
+            <button class="chat-suggestion">你擅长哪些AI平台？</button>
+            <button class="chat-suggestion">Python方面有哪些经验？</button>
+            <button class="chat-suggestion">聊聊你做的游戏项目</button>
+            <button class="chat-suggestion">AE动效制作能力如何？</button>
+        </div>
+    </div>
+    <div class="chat-footer">
+        <textarea class="chat-input" id="chatInput" placeholder="输入你的问题..." rows="1" aria-label="输入消息"></textarea>
+        <button class="chat-send" id="chatSend" aria-label="发送消息">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
+<script>
+    // ---- Scroll-triggered animations ----
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'),
+                    parseInt(entry.target.dataset.delay) || 0);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ---- Nav hide/show on scroll ----
+    let lastScroll = 0;
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        const now = window.scrollY;
+        nav.classList.toggle('hidden', now > lastScroll && now > 200);
+        lastScroll = now;
+    }, { passive: true });
+
+    // ---- Mouse-follow glow on cards ----
+    document.querySelectorAll('.skill-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', ((e.clientX - rect.left) / rect.width * 100) + '%');
+            card.style.setProperty('--mouse-y', ((e.clientY - rect.top) / rect.height * 100) + '%');
+        });
+    });
+
+    // ---- Smooth nav scroll with offset ----
+    document.querySelectorAll('.nav-links a, .hero-contact').forEach(link => {
+        link.addEventListener('click', e => {
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ---- Modal ----
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalTags = document.getElementById('modalTags');
+
+    document.querySelectorAll('.skill-card').forEach(card => {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => {
+            modalTitle.textContent = card.querySelector('h3').textContent;
+            modalDesc.textContent = card.querySelector('p').textContent;
+            modalTags.innerHTML = card.querySelector('.skill-tags').innerHTML;
+            modal.classList.add('open');
+        });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+    // =============================================
+    //  Chat Widget — AI 助手
+    //  TODO: 后续接入真实 API / 知识库替换 mock
+    // =============================================
+    (function() {
+        const toggle   = document.getElementById('chatToggle');
+        const panel    = document.getElementById('chatPanel');
+        const body     = document.getElementById('chatBody');
+        const input    = document.getElementById('chatInput');
+        const sendBtn  = document.getElementById('chatSend');
+        const closeBtn = document.getElementById('chatClose');
+
+        let isOpen   = false;
+        let isTyping = false;
+
+        // ── 模拟知识库（后续替换为 API 调用）──
+        const knowledge = [
+            {
+                keys: ['coze', 'dify', '工作流', 'bot', '智能体', 'ai平台', 'rag'],
+                reply: '站长熟练使用 **Coze** 和 **Dify** 两大 AI 工作流平台。能够搭建多轮对话 Bot、集成知识库 RAG 检索、设计插件编排逻辑，并将工作流通过 API 对接到实际业务。曾完成日均 500+ 咨询的智能客服系统。'
+            },
+            {
+                keys: ['ae', 'after effects', '视频', '剪辑', '动画', '特效', 'mg', '动效', '后期'],
+                reply: '站长精通 **Adobe After Effects**，具备完整的视频后期能力——MG 图形动画、视觉特效合成、动态排版、转场设计、粒子特效等，可独立完成从素材到多平台成品输出的全流程。'
+            },
+            {
+                keys: ['python', '编程', '开发', '代码', '脚本', '数据分析', 'flask', '后端'],
+                reply: '站长熟练 **Python**，方向包括：数据处理与分析、自动化脚本、Flask Web 后端，以及 AI 工具链调用与集成。做过批量文件处理器、数据报表自动生成等实用工具。'
+            },
+            {
+                keys: ['rpg', 'rpg maker', '游戏', 'galgame', 'gal', '视觉小说', '插件', 'mv'],
+                reply: '站长精通 **RPG Maker MV**，能独立完成 Galgame/视觉小说的全流程——分支剧情、角色立绘切换、好感度数值、CG 画廊、存档系统。熟悉事件系统与 JS 插件扩展，曾完整打包发布原创作品。'
+            },
+            {
+                keys: ['codex', 'claude', 'claude code', 'ai编程', 'ai开发', 'ai 编程', 'ai 开发'],
+                reply: '站长积极拥抱 AI 编程工具，熟练使用 **OpenAI Codex** 和 **Claude Code** 进行快速原型开发与小型工具搭建。这个页面本身就是 Claude Code 辅助完成的！'
+            },
+            {
+                keys: ['联系', '微信', '邮箱', 'email', '电话', 'contact', '简历', 'hire', '招聘', '面试'],
+                reply: '感谢关注！你可以通过页面信息联系站长。如需详细简历或作品集展示，请在对话中留下联系方式，站长会尽快回复。'
+            },
+            {
+                keys: ['你好', 'hi', 'hello', '嗨', '在吗', '你是谁', '你能做什么'],
+                reply: '你好！😊 我是站长的 AI 助手，可以回答关于他技能栈和项目经验的问题。你对 AI 工作流、Python 开发、AE 动效还是游戏制作感兴趣？'
+            }
+        ];
+
+        function findReply(text) {
+            const lower = text.toLowerCase();
+            for (const item of knowledge) {
+                if (item.keys.some(k => lower.includes(k))) return item.reply;
+            }
+            return '这是个好问题，不过我的知识库暂时还没覆盖到 😅\n\n试试问我：AI 工作流搭建、Python 开发、AE 动效剪辑、RPG Maker 游戏制作 或 AI 辅助开发，我都能聊！';
+        }
+
+        function getFollowUps(text) {
+            const lower = text.toLowerCase();
+            if (lower.includes('coze') || lower.includes('dify') || lower.includes('工作流'))
+                return ['能举个实际项目例子吗？', 'Python和AI工作流怎么结合？'];
+            if (lower.includes('python') || lower.includes('编程') || lower.includes('脚本'))
+                return ['做过哪些Python项目？', 'AI辅助开发效率如何？'];
+            if (lower.includes('游戏') || lower.includes('rpg') || lower.includes('gal'))
+                return ['用了哪些插件扩展？', 'AE技能对游戏制作有帮助吗？'];
+            if (lower.includes('ae') || lower.includes('视频') || lower.includes('动画') || lower.includes('特效'))
+                return ['用什么软件配合AE？', '能看看作品demo吗？'];
+            if (lower.includes('codex') || lower.includes('claude'))
+                return ['和传统开发有什么区别？', '能开发什么类型的工具？'];
+            return ['说说AI工作流的经验', 'Python开发能力怎么样？', '独立游戏制作方面呢？'];
+        }
+
+        // ── DOM 工具 ──
+        function scrollToBottom() { body.scrollTop = body.scrollHeight; }
+
+        function formatTime() {
+            const d = new Date();
+            return d.getHours().toString().padStart(2,'0') + ':' +
+                   d.getMinutes().toString().padStart(2,'0');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML.replace(/\n/g, '<br>');
+        }
+
+        function clearSuggestions() {
+            const el = document.getElementById('chatSuggestions');
+            if (el) el.remove();
+        }
+
+        function showSuggestions(list) {
+            clearSuggestions();
+            const wrap = document.createElement('div');
+            wrap.className = 'chat-suggestions';
+            wrap.id = 'chatSuggestions';
+            list.forEach(q => {
+                const btn = document.createElement('button');
+                btn.className = 'chat-suggestion';
+                btn.textContent = q;
+                btn.addEventListener('click', () => {
+                    input.value = q;
+                    sendMessage();
+                });
+                wrap.appendChild(btn);
+            });
+            body.appendChild(wrap);
+            scrollToBottom();
+        }
+
+        // ── 消息渲染 ──
+        function addMessage(role, content) {
+            clearSuggestions();
+            const html =
+                '<div class="chat-message ' + role + '">' +
+                    '<div class="chat-bubble">' + escapeHtml(content) + '</div>' +
+                    '<div class="chat-time">' + formatTime() + '</div>' +
+                '</div>';
+            body.insertAdjacentHTML('beforeend', html);
+            scrollToBottom();
+        }
+
+        function showTyping() {
+            isTyping = true;
+            const html =
+                '<div class="chat-typing" id="typingIndicator">' +
+                    '<div class="chat-bubble">' +
+                        '<span class="typing-dot"></span>' +
+                        '<span class="typing-dot"></span>' +
+                        '<span class="typing-dot"></span>' +
+                    '</div>' +
+                '</div>';
+            body.insertAdjacentHTML('beforeend', html);
+            scrollToBottom();
+        }
+
+        function hideTyping() {
+            isTyping = false;
+            const el = document.getElementById('typingIndicator');
+            if (el) el.remove();
+        }
+
+        // ── 打开发送 ──
+        function openPanel() {
+            isOpen = true;
+            panel.classList.add('open');
+            toggle.classList.add('panel-open');
+            toggle.classList.remove('has-unread');
+            setTimeout(() => input.focus(), 360);
+        }
+
+        function closePanel() {
+            isOpen = false;
+            panel.classList.remove('open');
+            toggle.classList.remove('panel-open');
+        }
+
+        function sendMessage() {
+            const text = input.value.trim();
+            if (!text || isTyping) return;
+
+            addMessage('user', text);
+            input.value = '';
+            input.style.height = 'auto';
+            updateSendBtn();
+
+            showTyping();
+            const delay = 800 + Math.random() * 1200;
+            setTimeout(() => {
+                hideTyping();
+                addMessage('bot', findReply(text));
+                const fu = getFollowUps(text);
+                if (fu.length) showSuggestions(fu);
+            }, delay);
+        }
+
+        function updateSendBtn() {
+            sendBtn.classList.toggle('active', input.value.trim().length > 0);
+        }
+
+        // ── 事件绑定 ──
+        toggle.addEventListener('click', () => { if (!isOpen) openPanel(); });
+        closeBtn.addEventListener('click', closePanel);
+        sendBtn.addEventListener('click', sendMessage);
+
+        input.addEventListener('input', () => {
+            updateSendBtn();
+            input.style.height = 'auto';
+            input.style.height = Math.min(input.scrollHeight, 100) + 'px';
+        });
+
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+            if (e.key === 'Escape') { closePanel(); input.blur(); }
+        });
+
+        // 初始建议点击
+        document.querySelectorAll('#chatSuggestions .chat-suggestion').forEach(chip => {
+            chip.addEventListener('click', () => {
+                input.value = chip.textContent;
+                sendMessage();
+            });
+        });
+
+        updateSendBtn();
+    })();
+</script>
+
+</body>
+</html>
